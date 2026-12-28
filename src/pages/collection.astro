@@ -1,5 +1,36 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Mark from '../components/Mark.astro';
+
+const chapbooks = [
+  {
+    title: 'The Mirror Trilogy',
+    href: 'https://chaoswithclarity.gumroad.com/l/mirror',
+    meta: '3 poems',
+    desc: 'Language. Reflection. Sight. Three poems written on the same day, tracing the filters we carry everywhere, and the ones we spend our lives trying to see through clearly.',
+    poems: ['Beyond Words', 'The Mirror', 'The Right Eyes'],
+  },
+  {
+    title: 'Forest of Consciousness',
+    href: 'https://chaoswithclarity.gumroad.com/l/forest',
+    meta: '4 poems',
+    desc: 'The seed. The self. The forest. The journey. Four poems tracing the arc from first impulse inward, through the noise of the mind, into the journey that has no destination.',
+    poems: ['The Seed', 'I Am That', 'Forest of Consciousness', 'The Journey'],
+  },
+  {
+    title: 'Let Me Breathe Today',
+    href: 'https://chaoswithclarity.gumroad.com/l/breathe',
+    meta: '1 poem',
+    desc: 'On presence, acceptance, and the quiet freedom of just being. Written in October 2024, one of the most personal pieces in the collection.',
+    poems: [],
+  },
+];
+
+const cards = [
+  { title: 'The Right Eyes', lines: 'Life is beautiful,\njust need the right eyes!', tone: 'solid' },
+  { title: 'Nothing to Gain', lines: 'I am everything\nwhere there is nothing to gain.', tone: 'tint' },
+  { title: 'Just a Man', lines: 'I am just a man,\neach passing second, to choose to be kind.', tone: 'tint' },
+];
 ---
 <Layout
   title="Poetry Collection — 40 Poems by Abby | Chaos With Clarity"
@@ -19,490 +50,131 @@ import Layout from '../layouts/Layout.astro';
     }
   })}
 >
-
-  <!-- ══ PAGE HEADER ══════════════════════════════════════════ -->
-  <section class="page-header">
-    <div class="page-header-inner">
-      <p class="overline" style="color:#e86850;">Digital Downloads</p>
-      <h1 class="page-h1" style="color:#f0f0f0;">The<br/>Collection</h1>
-      <div class="header-rule" style="background:#d4a04a;"></div>
-      <p class="page-sub" style="color:#c8b8a0;">
-        Forty poems. Two series. Five themes.<br class="br-d"/>
-        Written between 2024 and 2026 — on mortality, ego,<br class="br-d"/>
-        meditation, pain, freedom, and love.<br class="br-d"/>
-        <strong style="color:#f0f0f0;">Take them with you.</strong>
-      </p>
-    </div>
-    <p class="header-bg-word" aria-hidden="true">collection</p>
+  <section class="wrap page-head">
+    <h1 class="h1">Forty poems. <span class="block light">Take them with you.</span></h1>
   </section>
 
-  <div class="shop-wrap">
-
-    <!-- ══ FEATURED: FULL COLLECTION ══════════════════════════ -->
-    <section class="shop-section">
-      <div class="section-head">
-        <span class="section-dot" style="background:var(--gold);"></span>
-        <p class="section-label" style="color:var(--gold);">Full Collection</p>
-      </div>
-
-      <div class="featured-card">
-        <div class="featured-text">
-          <p class="product-tag">Digital PDF · 84 pages · A5 format</p>
-          <h2 class="product-title">Chaos With Clarity</h2>
-          <p class="product-subtitle-line">A Collection of Poems</p>
-          <p class="product-desc">
-            The complete body of work — forty poems across five themes:
-            being human, the inward turn, pain and transformation, freedom
-            and becoming, and love in all its forms. Includes the full
-            Mirror Trilogy and Forest of Consciousness series, author
-            reflections, and a note on the writing.
-          </p>
-          <div class="feature-highlights">
-            <div class="highlight-item">
-              <span class="highlight-num">40</span>
-              <span class="highlight-label">poems</span>
-            </div>
-            <div class="highlight-divider"></div>
-            <div class="highlight-item">
-              <span class="highlight-num">5</span>
-              <span class="highlight-label">themes</span>
-            </div>
-            <div class="highlight-divider"></div>
-            <div class="highlight-item">
-              <span class="highlight-num">2</span>
-              <span class="highlight-label">series</span>
-            </div>
-            <div class="highlight-divider"></div>
-            <div class="highlight-item">
-              <span class="highlight-num">84</span>
-              <span class="highlight-label">pages</span>
-            </div>
-          </div>
-          <div class="product-price-row">
-            <p class="product-price">$9</p>
-            <p class="product-price-note">One-time purchase · Yours forever</p>
-          </div>
-          <a href="https://chaoswithclarity.gumroad.com/l/poems" target="_blank" rel="noopener" class="buy-btn">
-            Get the Collection →
-          </a>
-        </div>
-        <div class="featured-cover">
-          <div class="book-cover">
-            <div class="book-glow"></div>
-            <p class="book-cover-label">The Complete Work</p>
-            <p class="book-cover-title">CHAOS<br/>WITH<br/>CLARITY</p>
-            <div class="book-cover-rule"></div>
-            <p class="book-cover-sub">A Collection of Poems</p>
-            <p class="book-cover-author">Abby</p>
-            <p class="book-cover-num">40 Poems · 2024–2026</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══ FREE CHAPBOOKS ══════════════════════════════════════ -->
-    <section class="shop-section">
-      <div class="section-head">
-        <span class="section-dot" style="background:var(--coral-dark);"></span>
-        <p class="section-label" style="color:var(--coral-dark);">Free Chapbooks</p>
-        <p class="section-note">No email required. Just download and read.</p>
-      </div>
-
-      <div class="chapbook-grid">
-
-        <!-- Mirror Trilogy -->
-        <div class="chapbook-card">
-          <div class="chapbook-accent" style="--accent:var(--gold);"></div>
-          <div class="chapbook-body">
-            <div class="chapbook-top">
-              <p class="product-tag">3 poems · Free</p>
-              <span class="free-badge">FREE</span>
-            </div>
-            <h3 class="chapbook-title">The Mirror Trilogy</h3>
-            <p class="chapbook-series">A Trilogy in Three Parts</p>
-            <p class="chapbook-desc">
-              Language. Reflection. Sight. Three poems written on the same day,
-              tracing the filters we carry everywhere — and the ones we spend
-              our lives trying to see through clearly.
-            </p>
-            <div class="chapbook-poems">
-              <span>I · Beyond Words</span>
-              <span>II · The Mirror</span>
-              <span>III · The Right Eyes</span>
-            </div>
-            <a href="https://chaoswithclarity.gumroad.com/l/mirror" target="_blank" rel="noopener" class="free-btn" style="--btn-color:var(--gold);">
-              Download Free →
-            </a>
-          </div>
-        </div>
-
-        <!-- Forest of Consciousness -->
-        <div class="chapbook-card">
-          <div class="chapbook-accent" style="--accent:var(--coral-dark);"></div>
-          <div class="chapbook-body">
-            <div class="chapbook-top">
-              <p class="product-tag">4 poems · Free</p>
-              <span class="free-badge" style="--badge-bg:var(--coral-dark);">FREE</span>
-            </div>
-            <h3 class="chapbook-title">Forest of Consciousness</h3>
-            <p class="chapbook-series">A Four-Part Series</p>
-            <p class="chapbook-desc">
-              The seed. The self. The forest. The journey. Four poems tracing
-              the arc from first impulse inward, through the noise of the mind,
-              into the journey that has no destination.
-            </p>
-            <div class="chapbook-poems">
-              <span>I · The Seed</span>
-              <span>II · I Am That</span>
-              <span>III · Forest of Consciousness</span>
-              <span>IV · The Journey</span>
-            </div>
-            <a href="https://chaoswithclarity.gumroad.com/l/forest" target="_blank" rel="noopener" class="free-btn" style="--btn-color:var(--coral-dark);">
-              Download Free →
-            </a>
-          </div>
-        </div>
-
-        <!-- Let Me Breathe Today -->
-        <div class="chapbook-card">
-          <div class="chapbook-accent" style="--accent:var(--text-muted);"></div>
-          <div class="chapbook-body">
-            <div class="chapbook-top">
-              <p class="product-tag">1 poem · Free</p>
-              <span class="free-badge" style="--badge-bg:var(--text-muted);">FREE</span>
-            </div>
-            <h3 class="chapbook-title">Let Me Breathe Today</h3>
-            <p class="chapbook-series">A Single Poem</p>
-            <p class="chapbook-desc">
-              On presence, acceptance, and the quiet freedom of just being.
-              Written in October 2024 — one of the most personal pieces
-              in the collection.
-            </p>
-            <div class="chapbook-poems">
-              <span style="font-style:italic;color:var(--text-muted);">"Let me breathe today, let me be conscious,</span>
-              <span style="font-style:italic;color:var(--text-muted);">Let me be free today, let me be outrageous..."</span>
-            </div>
-            <a href="https://chaoswithclarity.gumroad.com/l/breathe" target="_blank" rel="noopener" class="free-btn" style="--btn-color:var(--text-muted);">
-              Download Free →
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ══ PULL QUOTE ═════════════════════════════════════════ -->
-    <section class="pull-quote-section">
-      <blockquote class="pull-quote">
-        "Every poem begins in chaos and ends, not in answers, but in something clearer."
-      </blockquote>
-    </section>
-
-    <!-- ══ POEM CARDS ═════════════════════════════════════════ -->
-    <section class="shop-section">
-      <div class="section-head">
-        <span class="section-dot" style="background:var(--text-muted);"></span>
-        <p class="section-label" style="color:var(--text-muted);">Poem Cards</p>
-        <p class="section-note">Print. Frame. Gift. Keep.</p>
-      </div>
-
-      <div class="cards-row">
-        <div class="cards-preview">
-          <div class="mock-card" style="--rot:-3deg; --delay:0s;">
-            <div class="mock-accent"></div>
-            <p class="mock-title">The Right Eyes</p>
-            <p class="mock-line">Life is beautiful,</p>
-            <p class="mock-line">just need the right eyes!</p>
-            <p class="mock-author">— Abby</p>
-          </div>
-          <div class="mock-card" style="--rot:2deg; --delay:0.1s;">
-            <div class="mock-accent"></div>
-            <p class="mock-title">Nothing to Gain</p>
-            <p class="mock-line">I am everything</p>
-            <p class="mock-line">where there is nothing to gain.</p>
-            <p class="mock-author">— Abby</p>
-          </div>
-          <div class="mock-card" style="--rot:-1deg; --delay:0.2s;">
-            <div class="mock-accent"></div>
-            <p class="mock-title">Just a Man</p>
-            <p class="mock-line">I am just a man,</p>
-            <p class="mock-line">each passing second, to choose to be kind.</p>
-            <p class="mock-author">— Abby</p>
-          </div>
-        </div>
-        <div class="cards-info">
-          <p class="product-tag">6 beautifully designed A5 cards · PDF download</p>
-          <h3 class="cards-title">Poem Cards</h3>
-          <p class="cards-subtitle">Six poems. Six cards. Words to carry with you.</p>
-          <p class="chapbook-desc">
-            Each poem lives on its own parchment card with elegant typography,
-            gold accents, and the CWC watermark. Print at home on good paper,
-            frame them, put them on your desk, or give them to someone who
-            needs the words.
-          </p>
-          <div class="cards-poem-list">
-            <span>The Right Eyes</span>
-            <span>Nothing to Gain</span>
-            <span>Just a Man</span>
-            <span>The Search</span>
-            <span>Bare</span>
-            <span>A Gloomy Day</span>
-          </div>
-          <div class="product-price-row">
-            <p class="product-price" style="color:var(--text-muted);">$5</p>
-            <p class="product-price-note">Print as many times as you like</p>
-          </div>
-          <a href="https://chaoswithclarity.gumroad.com/l/cards" target="_blank" rel="noopener" class="buy-btn" style="--btn-bg:var(--text-muted);">
-            Get the Cards →
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══ WHAT YOU GET ═══════════════════════════════════════ -->
-    <section class="shop-section">
-      <div class="what-you-get">
-        <h3 class="wyg-title">What you get</h3>
-        <div class="wyg-grid">
-          <div class="wyg-item">
-            <span class="wyg-icon">↓</span>
-            <p class="wyg-label">Instant download</p>
-            <p class="wyg-detail">PDF delivered immediately after purchase</p>
-          </div>
-          <div class="wyg-item">
-            <span class="wyg-icon">∞</span>
-            <p class="wyg-label">Yours forever</p>
-            <p class="wyg-detail">No DRM, no expiry, no subscriptions</p>
-          </div>
-          <div class="wyg-item">
-            <span class="wyg-icon">A5</span>
-            <p class="wyg-label">Beautifully typeset</p>
-            <p class="wyg-detail">Lora serif font on parchment-toned pages</p>
-          </div>
-          <div class="wyg-item">
-            <span class="wyg-icon">♡</span>
-            <p class="wyg-label">Independent work</p>
-            <p class="wyg-detail">Written, designed, and published by Abby</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══ COMING SOON ════════════════════════════════════════ -->
-    <section class="shop-section">
-      <div class="section-head">
-        <span class="section-dot" style="background:var(--border);"></span>
-        <p class="section-label" style="color:var(--text-faint);">Coming Soon</p>
-      </div>
-
-      <div class="coming-grid">
-        <div class="coming-card">
-          <p class="coming-tag">Essays</p>
-          <h4 class="coming-title">The Essay Collection</h4>
-          <p class="coming-desc">Four long essays on ego, attention, technology, and the examined life. Bundled as a single PDF when complete.</p>
-          <p class="coming-price">$7 · Est. late 2026</p>
-        </div>
-        <div class="coming-card">
-          <p class="coming-tag">Hindi</p>
-          <h4 class="coming-title">Hindi Poems</h4>
-          <p class="coming-desc">A separate collection of poems originally written in Hindi — an underserved voice in the poetry world.</p>
-          <p class="coming-price">Coming soon</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══ BOTTOM CTA ═════════════════════════════════════════ -->
-    <div class="shop-cta">
-      <div class="shop-cta-inner">
-        <p class="shop-cta-label">Stay close</p>
-        <p class="shop-cta-text">Want poems in your inbox before they become products?</p>
-        <a href="/join" class="buy-btn" style="--btn-bg:var(--coral);">Get the Letters →</a>
+  <section class="wrap book">
+    <div class="cover" role="img" aria-label="Cover of Chaos With Clarity, a collection of poems by Abby">
+      <Mark size={132} />
+      <div aria-hidden="true">
+        <p class="cover-title">Chaos <span class="block light">with clarity</span></p>
+        <p class="cover-sub">A collection of poems <span>Abby</span></p>
       </div>
     </div>
+    <div class="book-text">
+      <h2 class="h2">Chaos With Clarity</h2>
+      <p class="lead">The complete body of work: forty poems written between 2024 and 2026, on mortality, ego, meditation, pain, freedom, and love in all its forms.</p>
+      <dl class="ledger facts">
+        <div><dt>Poems</dt><dd>40, across five themes</dd></div>
+        <div><dt>Series</dt><dd>The Mirror Trilogy and Forest of Consciousness, in full</dd></div>
+        <div><dt>Also inside</dt><dd>Author reflections and a note on the writing</dd></div>
+        <div><dt>Format</dt><dd>Digital PDF, 84 pages, A5, typeset in Lora</dd></div>
+        <div><dt>Yours</dt><dd>Instant download. No DRM, no expiry, no subscription</dd></div>
+      </dl>
+      <div class="buy">
+        <p class="price">$9</p>
+        <a href="https://chaoswithclarity.gumroad.com/l/poems" target="_blank" rel="noopener" class="btn">Get the collection</a>
+      </div>
+    </div>
+  </section>
 
-  </div>
+  <section class="wrap section tint">
+    <div class="free-head">
+      <h2 class="h2">Free <span class="light">to download.</span></h2>
+      <p>No email required. Just download and read.</p>
+    </div>
+    <div class="ledger">
+      {chapbooks.map((c) => (
+        <article class="chapbook reveal">
+          <div><h3 class="h3">{c.title}</h3><p class="mono">{c.meta}</p></div>
+          <div class="stack">
+            <p>{c.desc}</p>
+            {c.poems.length > 0 && <p class="names">{c.poems.join(' / ')}</p>}
+          </div>
+          <a class="link" href={c.href} target="_blank" rel="noopener" aria-label={`Download ${c.title}, free`}>Download free →</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="quote on-dark">
+    <div class="wrap">
+      <blockquote class="h2">Every poem begins in chaos and ends, <span class="light">not in answers, but in something clearer.</span></blockquote>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap free-head">
+      <h2 class="h2">Six poems. <span class="light">Six cards.</span></h2>
+      <p>Print at home on good paper, frame them, put them on your desk, or give them to someone who needs the words.</p>
+    </div>
+    <div class="strip">
+      {cards.map((c) => (
+        <div class={`leaf card ${c.tone}`}>
+          <p class="verse">{c.lines}</p>
+          <p class="leaf-title">{c.title}</p>
+        </div>
+      ))}
+    </div>
+    <div class="wrap cards-foot">
+      <p>The Right Eyes, Nothing to Gain, Just a Man, The Search, Bare, and A Gloomy Day. A5 PDF, print as many times as you like.</p>
+      <div class="buy">
+        <p class="price">$5</p>
+        <a href="https://chaoswithclarity.gumroad.com/l/cards" target="_blank" rel="noopener" class="btn">Get the cards</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section split">
+    <h2 class="h2">Next, <span class="light">when they are ready.</span></h2>
+    <div class="ledger">
+      <div class="soon"><h3 class="h3">The Essay Collection</h3><p>Four long essays on ego, attention, technology, and the examined life, bundled as a single PDF when complete.</p><p class="mono">$7, estimated late 2026</p></div>
+      <div class="soon"><h3 class="h3">Hindi Poems</h3><p>A separate collection of poems originally written in Hindi, an underserved voice in the poetry world.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap section closing tint">
+    <h2 class="h2">Want poems in your inbox <span class="light">before they become products?</span></h2>
+    <a href="/join" class="btn">Get the letters</a>
+  </section>
 </Layout>
 
 <style>
-  /* ── PAGE HEADER ─────────────────────────────────────────── */
-  .page-header {
-    padding: 6rem 3rem 4rem;
-    background: #1a3a2a;
-    border-bottom: 1px solid var(--border);
-    position: relative; overflow: hidden;
-  }
-  .page-header-inner { max-width: 72rem; margin: 0 auto; position: relative; z-index: 2; }
-  .overline { font-size: 0.66rem; letter-spacing: 0.32em; text-transform: uppercase; font-weight: 600; margin-bottom: 1.5rem; color: var(--gold); }
-  .page-h1 { font-family: 'Fraunces', serif; font-size: clamp(3.5rem,9vw,8rem); font-weight: 800; color: var(--text); letter-spacing: -0.03em; line-height: 0.9; margin-bottom: 2rem; }
-  .header-rule { width: 3rem; height: 3px; background: var(--gold); margin-bottom: 1.75rem; }
-  .page-sub { color: var(--text-muted); font-size: 1rem; line-height: 2; font-weight: 300; max-width: 42rem; }
-  .header-bg-word { position: absolute; bottom: 0.5rem; right: 3rem; font-family: 'Fraunces', serif; font-size: clamp(6rem,18vw,16rem); font-weight: 800; color: var(--border); opacity: 0.35; letter-spacing: -0.05em; line-height: 1; user-select: none; pointer-events: none; z-index: 1; }
-  .br-d { display: inline; }
+  .page-head { padding-top: clamp(40px, 5vw, 76px); }
 
-  /* ── WRAPPER ─────────────────────────────────────────────── */
-  .shop-wrap { max-width: 100%; margin: 0 auto; padding: 0; }
-  .shop-section { margin-bottom: 0; padding: 4rem 3rem; }
-  .shop-section > * { max-width: 72rem; margin-left: auto; margin-right: auto; }
+  .book { display: grid; gap: 40px; padding-block: clamp(36px, 4vw, 60px) var(--section); }
+  .cover { display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 148 / 210; padding: 9%; background: var(--burgundy); color: var(--paper); }
+  .cover :global(svg) { width: 34%; height: auto; }
+  .cover-title { font-size: clamp(38px, 4.4vw, 60px); font-weight: 700; line-height: 0.92; letter-spacing: -0.05em; }
+  .cover-sub { display: flex; justify-content: space-between; margin-top: 28px; padding-top: 14px; border-top: 1px solid currentColor; font-size: 15px; }
+  .book-text { display: flex; flex-direction: column; gap: 26px; }
+  .facts > div { grid-template-columns: 110px 1fr; gap: 20px; padding: 14px 0; }
+  .facts dt { font-weight: 500; }
+  .buy { display: flex; align-items: center; gap: 28px; }
+  .price { font-size: 40px; font-weight: 300; line-height: 1; letter-spacing: -0.04em; }
 
-  /* Alternating section colors — unified green scheme */
-  .shop-section:nth-child(1) { background: #f5ece8; } /* Full Collection */
-  .shop-section:nth-child(2) { background: #faf6ef; } /* Free Chapbooks */
-  .shop-section:nth-child(4) { background: #eaf0e8; } /* Poem Cards */
-  .shop-section:nth-child(5) { background: #faf6ef; } /* What you get */
-  .shop-section:nth-child(6) { background: #f0e8dc; } /* Coming Soon */
+  .free-head { display: grid; gap: 16px; margin-bottom: 40px; }
+  .free-head > p { max-width: 460px; }
+  .names { font-size: 15px; font-weight: 400; }
+  .chapbook .link { justify-self: start; white-space: nowrap; }
 
-  /* ── SECTION HEADS ───────────────────────────────────────── */
-  .section-head { margin-bottom: 2.5rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; display: flex; align-items: center; gap: 1rem; }
-  .section-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-  .section-label { font-family: 'Fraunces', serif; font-size: 1.15rem; font-weight: 700; letter-spacing: 0.01em; }
-  .section-note { font-size: 0.82rem; color: var(--text-faint); font-weight: 300; margin-left: auto; }
+  .quote { padding-block: clamp(72px, 8vw, 120px); background: var(--burgundy); color: var(--paper); }
+  .quote blockquote { max-width: 760px; font-weight: 700; text-wrap: balance; }
 
-  /* ── FEATURED CARD ───────────────────────────────────────── */
-  .featured-card {
-    display: grid; grid-template-columns: 1fr auto; gap: 4.5rem; align-items: start;
-    background: #ffffff; padding: 3.5rem;
-    border: 1px solid var(--border); border-top: 4px solid #6b1a2a;
-    border-radius: 10px; position: relative;
-    box-shadow: 0 4px 24px rgba(26,58,42,0.08);
-  }
-  .product-tag { font-size: 0.63rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-faint); font-weight: 600; margin-bottom: 1rem; }
-  .product-title { font-family: 'Fraunces', serif; font-size: 2.6rem; font-weight: 800; color: var(--text); line-height: 1.05; margin-bottom: 0.4rem; }
-  .product-subtitle-line { font-family: 'Fraunces', serif; font-weight: 400; font-style: italic; font-size: 1.2rem; color: var(--text-muted); margin-bottom: 1.5rem; }
-  .product-desc { color: var(--text-muted); font-size: 0.93rem; line-height: 2; margin-bottom: 1.75rem; max-width: 38rem; }
+  .card { min-height: 280px; }
+  .cards-foot { display: grid; gap: 28px; margin-top: 32px; }
+  .cards-foot > p { max-width: 560px; }
+  .soon p { max-width: 520px; }
+  .closing { display: flex; flex-direction: column; align-items: flex-start; gap: 32px; }
 
-  /* Feature highlights row */
-  .feature-highlights { display: flex; align-items: center; gap: 1.75rem; margin-bottom: 2.25rem; padding: 1.25rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-  .highlight-item { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; }
-  .highlight-num { font-family: 'Fraunces', serif; font-size: 1.8rem; font-weight: 800; color: var(--gold); line-height: 1; }
-  .highlight-label { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-faint); font-weight: 500; }
-  .highlight-divider { width: 1px; height: 2.5rem; background: var(--border); }
-
-  .product-price-row { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.75rem; }
-  .product-price { font-family: 'Fraunces', serif; font-size: 3rem; font-weight: 800; color: var(--gold); line-height: 1; }
-  .product-price-note { font-size: 0.78rem; color: var(--text-faint); }
-  .buy-btn {
-    display: inline-block; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
-    background: var(--btn-bg, #e86850); color: #ffffff; border-radius: 4px;
-    padding: 1.1rem 2.5rem; text-decoration: none; font-weight: 700;
-    transition: opacity 0.2s, transform 0.2s;
-  }
-  .buy-btn:hover { opacity: 0.88; transform: translateY(-2px); }
-
-  /* ── BOOK COVER MOCK ─────────────────────────────────────── */
-  .featured-cover { flex-shrink: 0; }
-  .book-cover {
-    width: 155px; background: var(--bg-card); padding: 2rem 1.5rem;
-    display: flex; flex-direction: column; gap: 0.6rem;
-    border-left: 5px solid var(--coral); min-height: 230px; justify-content: center;
-    position: relative; overflow: hidden;
-    box-shadow: 0 8px 40px rgba(26,26,46,0.08), 0 2px 8px rgba(196,125,26,0.1);
-  }
-  .book-glow { position: absolute; top: -20px; left: -20px; width: 80px; height: 80px; background: radial-gradient(circle, rgba(196,125,26,0.12) 0%, transparent 70%); pointer-events: none; }
-  .book-cover-label { font-size: 0.5rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--coral); opacity: 0.6; }
-  .book-cover-title { font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 800; color: var(--text); line-height: 1.1; letter-spacing: -0.01em; }
-  .book-cover-rule { width: 2rem; height: 2px; background: var(--coral); }
-  .book-cover-sub { font-size: 0.65rem; color: var(--coral); font-style: italic; }
-  .book-cover-author { font-size: 0.72rem; color: var(--coral); margin-top: 0.5rem; }
-  .book-cover-num { font-size: 0.55rem; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: auto; padding-top: 1rem; }
-
-  /* ── CHAPBOOKS GRID ──────────────────────────────────────── */
-  .chapbook-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
-  .chapbook-card { display: flex; flex-direction: column; background: #ffffff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; transition: border-color 0.3s, transform 0.3s; box-shadow: 0 2px 16px rgba(26,26,46,0.06); }
-  .chapbook-card:hover { border-color: var(--gold); transform: translateY(-3px); }
-  .chapbook-accent { height: 3px; background: var(--accent, var(--gold)); }
-  .chapbook-body { padding: 2.25rem; flex: 1; display: flex; flex-direction: column; }
-  .chapbook-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; }
-  .chapbook-top .product-tag { margin-bottom: 0; }
-  .free-badge { font-size: 0.52rem; letter-spacing: 0.22em; font-weight: 800; text-transform: uppercase; background: var(--badge-bg, var(--gold)); color: var(--bg-card); padding: 0.25rem 0.6rem; border-radius: 2px; }
-  .chapbook-title { font-family: 'Fraunces', serif; font-size: 1.4rem; font-weight: 800; color: var(--text); margin-bottom: 0.25rem; }
-  .chapbook-series { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 1rem; }
-  .chapbook-desc { color: var(--text-muted); font-size: 0.86rem; line-height: 1.9; margin-bottom: 1.25rem; }
-  .chapbook-poems { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 1.75rem; margin-top: auto; }
-  .chapbook-poems span { font-size: 0.76rem; color: var(--text-faint); }
-  .free-btn {
-    display: inline-block; font-size: 0.64rem; letter-spacing: 0.18em; text-transform: uppercase;
-    color: var(--btn-color, var(--gold)); border: 1px solid var(--btn-color, var(--gold));
-    padding: 0.75rem 1.5rem; text-decoration: none; font-weight: 700;
-    transition: background 0.2s, color 0.2s; align-self: flex-start;
-  }
-  .free-btn:hover { background: var(--btn-color, var(--gold)); color: var(--text-on-dark); }
-
-  /* ── PULL QUOTE ──────────────────────────────────────────── */
-  .pull-quote-section { margin-bottom: 0; padding: 3.5rem 3rem; background: #5a2848; text-align: center; }
-  .pull-quote {
-    font-family: 'Fraunces', serif; font-style: italic; font-size: clamp(1.15rem, 2.5vw, 1.5rem);
-    color: #c8b8a0; line-height: 1.9; max-width: 38rem; margin: 0 auto;
-    padding: 0 2rem; position: relative;
-  }
-  .pull-quote::before { content: ''; display: block; width: 2rem; height: 2px; background: #e8c170; margin: 0 auto 1.5rem; }
-
-  /* ── POEM CARDS ROW ──────────────────────────────────────── */
-  .cards-row { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5rem; align-items: center; }
-  .cards-preview { position: relative; height: 260px; perspective: 800px; }
-  .mock-card {
-    position: absolute; background: var(--bg-card); border: 1px solid var(--border);
-    padding: 1.5rem 1.75rem; width: 80%;
-    box-shadow: 0 6px 25px rgba(26,26,46,0.08), 0 1px 3px rgba(26,26,46,0.04);
-    transform: rotate(var(--rot));
-    transition: transform 0.4s ease;
-  }
-  .mock-card:nth-child(1) { top: 0; left: 10%; z-index: 3; }
-  .mock-card:nth-child(2) { top: 40px; left: 5%; z-index: 2; }
-  .mock-card:nth-child(3) { top: 80px; left: 15%; z-index: 1; }
-  .mock-card:hover { transform: rotate(0deg) scale(1.03); z-index: 10; }
-  .mock-accent { position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--coral); }
-  .mock-title { font-family: 'Fraunces', serif; font-size: 0.88rem; font-weight: 700; color: var(--text); margin-bottom: 0.5rem; }
-  .mock-line { font-family: Georgia, serif; font-style: italic; font-size: 0.78rem; color: var(--text-muted); line-height: 1.7; }
-  .mock-author { font-size: 0.68rem; color: var(--coral); margin-top: 0.6rem; }
-
-  .cards-title { font-family: 'Fraunces', serif; font-size: 1.8rem; font-weight: 800; color: var(--text); margin-bottom: 0.3rem; }
-  .cards-subtitle { font-family: 'Fraunces', serif; font-style: italic; font-size: 1rem; color: var(--text-muted); margin-bottom: 1.25rem; }
-  .cards-poem-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
-  .cards-poem-list span {
-    font-size: 0.68rem; letter-spacing: 0.1em; color: var(--text-faint);
-    border: 1px solid var(--border); padding: 0.35rem 0.75rem;
-    font-style: italic;
-  }
-
-  /* ── WHAT YOU GET ────────────────────────────────────────── */
-  .what-you-get { border: 1px solid var(--border); padding: 3rem; background: #ffffff; border-radius: 10px; box-shadow: 0 2px 16px rgba(26,26,46,0.06); }
-  .wyg-title { font-family: 'Fraunces', serif; font-size: 1.15rem; font-weight: 700; color: var(--text); margin-bottom: 2rem; text-align: center; }
-  .wyg-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
-  .wyg-item { text-align: center; }
-  .wyg-icon { font-family: 'Fraunces', serif; font-size: 1.4rem; color: var(--gold); display: block; margin-bottom: 0.75rem; font-weight: 700; }
-  .wyg-label { font-size: 0.78rem; font-weight: 700; color: var(--text); margin-bottom: 0.35rem; }
-  .wyg-detail { font-size: 0.72rem; color: var(--text-faint); line-height: 1.7; }
-
-  /* ── COMING SOON ─────────────────────────────────────────── */
-  .coming-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
-  .coming-card { background: #ffffff; padding: 2.25rem 2.5rem; border: 1px solid var(--border); border-top: 2px dashed var(--border); border-radius: 10px; box-shadow: 0 2px 12px rgba(26,26,46,0.05); }
-  .coming-tag { font-size: 0.58rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--text-faint); font-weight: 600; margin-bottom: 0.75rem; }
-  .coming-title { font-family: 'Fraunces', serif; font-size: 1.15rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.75rem; }
-  .coming-desc { color: var(--text-faint); font-size: 0.85rem; line-height: 1.85; margin-bottom: 1rem; }
-  .coming-price { font-size: 0.72rem; letter-spacing: 0.12em; color: var(--text-faint); font-style: italic; }
-
-  /* ── BOTTOM CTA ──────────────────────────────────────────── */
-  .shop-cta { background: #1a3a2a; padding: 4rem 3rem; text-align: center; }
-  .shop-cta-inner { max-width: 28rem; margin: 0 auto; }
-  .shop-cta-label { font-size: 0.6rem; letter-spacing: 0.32em; text-transform: uppercase; color: #e86850; font-weight: 600; margin-bottom: 1rem; }
-  .shop-cta-text { font-family: 'Fraunces', serif; font-style: italic; color: #c8b8a0; font-size: 1.25rem; margin-bottom: 2rem; line-height: 1.7; }
-
-  /* ── RESPONSIVE ──────────────────────────────────────────── */
-  @media (max-width: 960px) {
-    .featured-card { grid-template-columns: 1fr; }
-    .featured-cover { display: none; }
-    .chapbook-grid { grid-template-columns: 1fr; }
-    .cards-row { grid-template-columns: 1fr; }
-    .cards-preview { display: none; }
-    .coming-grid { grid-template-columns: 1fr; }
-    .wyg-grid { grid-template-columns: 1fr 1fr; }
-    .feature-highlights { flex-wrap: wrap; }
-  }
-  @media (max-width: 580px) {
-    .shop-wrap { padding-left: 1.5rem; padding-right: 1.5rem; }
-    .page-header { padding-left: 1.5rem; padding-right: 1.5rem; }
-    .header-bg-word { display: none; }
-    .br-d { display: none; }
-    .wyg-grid { grid-template-columns: 1fr; }
+  @media (min-width: 900px) {
+    .book { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 96px; align-items: center; }
+    .free-head { grid-template-columns: 1fr auto; align-items: end; gap: 80px; margin-bottom: 52px; }
+    .chapbook { grid-template-columns: 5fr 6fr auto; gap: 64px; padding: 36px 0; }
+    .card { min-height: 320px; }
+    .cards-foot { grid-template-columns: 1fr auto; align-items: center; }
+    .closing { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 80px; }
+    .closing .h2 { max-width: 900px; }
   }
 </style>

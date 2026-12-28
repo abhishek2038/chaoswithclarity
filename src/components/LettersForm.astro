@@ -1,0 +1,13 @@
+---
+interface Props { id?: string }
+const { id = 'letters' } = Astro.props;
+---
+<form class="letters-form" data-letters-form>
+  <label class="mono" for={`${id}-email`}>Your email</label>
+  <div class="letters-row">
+    <input class="field" type="email" id={`${id}-email`} name="email_address" placeholder="your@email.com" autocomplete="email" required />
+    <button class="btn" type="submit">Get the letters</button>
+  </div>
+  <p class="letters-msg" role="status" aria-live="polite" hidden></p>
+  <p class="mono letters-fine">No spam. Unsubscribe any time.</p>
+</form>

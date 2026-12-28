@@ -1,5 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import LettersForm from '../components/LettersForm.astro';
+import { poemById } from '../lib/library';
+
+const taste = poemById('let-me-breathe-today');
 ---
 <Layout
   title="Get the Letters — Honest Notes from Abby | Chaos With Clarity"
@@ -12,365 +16,40 @@ import Layout from '../layouts/Layout.astro';
     "url": "https://chaoswithclarity.com/join"
   })}
 >
-
-  <!-- HERO — deep green with warm gold accents -->
-  <section class="join-hero">
-    <div class="join-hero-inner">
-      <p class="join-overline">Stay in the Clarity</p>
-
-      <h1 class="join-h1">Get the Letters</h1>
-
-      <p class="join-tagline">Honest notes from the middle of it all.</p>
-
-      <p class="join-desc">
-        Thoughts I don't share on Instagram or YouTube.<br/>
-        Drafts. Behind-the-scenes process. Questions I'm still figuring out.<br/>
-        No spam. No "daily grind" tips. Just honest notes.
-      </p>
-
-      <!-- Our design, Kit backend -->
-      <form id="cwc-form" class="join-form">
-        <input
-          type="email"
-          id="cwc-email"
-          placeholder="your@email.com"
-          required
-          class="join-input"
-        />
-        <button type="submit" id="cwc-btn" class="join-submit">
-          Get the Letters
-        </button>
-        <p id="cwc-msg" class="join-msg"></p>
-      </form>
-
-      <script is:inline>
-        document.getElementById('cwc-form').addEventListener('submit', async function(e) {
-          e.preventDefault();
-          const email = document.getElementById('cwc-email').value;
-          const btn = document.getElementById('cwc-btn');
-          const msg = document.getElementById('cwc-msg');
-          btn.textContent = 'Sending…';
-          btn.disabled = true;
-          try {
-            const res = await fetch('https://app.kit.com/forms/9235299/subscriptions', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-              body: 'email_address=' + encodeURIComponent(email)
-            });
-            if (res.ok || res.status === 200 || res.status === 303) {
-              msg.textContent = 'Check your inbox to confirm.';
-              msg.style.display = 'block';
-              msg.style.color = '#d4a04a';
-              btn.style.display = 'none';
-              document.getElementById('cwc-email').style.display = 'none';
-            } else {
-              throw new Error();
-            }
-          } catch {
-            msg.textContent = 'Something went wrong — try again.';
-            msg.style.color = '#e86850';
-            msg.style.display = 'block';
-            btn.textContent = 'Get the Letters';
-            btn.disabled = false;
-          }
-        });
-      </script>
-
-      <p class="join-fine">No spam. Ever. Unsubscribe any time.</p>
-
-      <blockquote class="join-quote">
-        <p>"Save pieces that bother you a little.<br/>They usually have something to show you."</p>
-        <cite>Abby</cite>
-      </blockquote>
+  <section class="wrap join-top tint">
+    <h1 class="h1">Honest notes <span class="block light">from the middle of it all.</span></h1>
+    <div class="join-row">
+      <p class="lead">Thoughts I don't share on Instagram or YouTube. Drafts. Behind-the-scenes process. Questions I'm still figuring out.</p>
+      <LettersForm />
     </div>
   </section>
 
-  <!-- WHAT ARRIVES — alternating color cards -->
-  <section class="join-section" style="background:#f5ece8;">
-    <div class="join-inner">
-
-      <div class="arrives-divider">
-        <div class="arrives-line"></div>
-        <p class="arrives-label">What arrives</p>
-        <div class="arrives-line"></div>
-      </div>
-
-      <div class="arrives-grid">
-
-        <div class="arrives-card" style="background:#1a3a2a;">
-          <i class="ph ph-pencil-line arrives-icon" style="color:#d4a04a;"></i>
-          <h3 class="arrives-title" style="color:#f0f0f0;">Poems</h3>
-          <p class="arrives-desc" style="color:#c8b8a0;">New poems as they come, raw, unpolished, honest. The kind I'd share with a close friend over chai.</p>
-        </div>
-
-        <div class="arrives-card" style="background:#1a3a2a;">
-          <i class="ph ph-notebook arrives-icon" style="color:#d4a04a;"></i>
-          <h3 class="arrives-title" style="color:#f0f0f0;">Essays &amp; Drafts</h3>
-          <p class="arrives-desc" style="color:#c8b8a0;">Thoughts I'm still working through. Behind-the-scenes process. Questions I don't share anywhere else.</p>
-        </div>
-
-        <div class="arrives-card" style="background:#142e22;">
-          <i class="ph ph-fire arrives-icon" style="color:#e86850;"></i>
-          <h3 class="arrives-title" style="color:#f0f0f0;">Circles</h3>
-          <p class="arrives-desc" style="color:#c8b8a0;">Occasional invites to Chaos Circles, small group conversations for people who want to go deeper than surface.</p>
-        </div>
-
-      </div>
-
-      <!-- Poem preview -->
-      <div class="join-taste">
-        <p class="taste-label">A taste</p>
-        <h3 class="taste-title">Let Me Be Conscious</h3>
-        <p class="taste-date">2025</p>
-        <div class="taste-poem">
-          <p>Let me breathe today, let me be conscious,</p>
-          <p>Let me be free today, let me be outrageous,</p>
-          <p>Let me feel the pain I keep hiding,</p>
-          <p>Let me kiss a plant today I keep avoiding.</p>
-        </div>
-        <a href="/writings" class="taste-link">
-          Read all writings <i class="ph ph-arrow-right"></i>
-        </a>
-      </div>
-
+  <section class="wrap section split">
+    <h2 class="h2">What <span class="light">arrives.</span></h2>
+    <div class="ledger">
+      <div><h3 class="h3">Poems</h3><p>New poems as they come, raw, unpolished, honest. The kind I'd share with a close friend over chai.</p></div>
+      <div><h3 class="h3">Essays and drafts</h3><p>Thoughts I'm still working through. Behind-the-scenes process. Questions I don't share anywhere else.</p></div>
+      <div><h3 class="h3">Circles</h3><p>Occasional invites to Chaos Circles, small group conversations for people who want to go deeper than surface.</p></div>
     </div>
   </section>
 
+  <section class="taste tint">
+    <div class="wrap">
+      <p class="verse">{taste.preview.join('\n')}</p>
+      <div class="taste-foot">
+        <p>{taste.title}, {taste.date}</p>
+        <button type="button" class="link-quiet" data-read={taste.id}>Read the poem →</button>
+      </div>
+    </div>
+  </section>
 </Layout>
 
 <style>
-  /* ══ HERO — Deep Forest Green ══════════════════════════════════ */
-  .join-hero {
-    min-height: 80svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 5rem 3rem 4rem;
-    background: #5a2848;
-    position: relative;
-  }
-  .join-hero-inner {
-    max-width: 30rem;
-    width: 100%;
-  }
-  .join-overline {
-    font-size: 0.68rem;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: #e86850;
-    margin-bottom: 1rem;
-    font-weight: 600;
-  }
-  .join-h1 {
-    font-family: 'Fraunces', serif;
-    font-size: clamp(3rem, 8vw, 7rem);
-    font-weight: 800;
-    color: #f0f0f0;
-    letter-spacing: -0.03em;
-    margin-bottom: 0.75rem;
-    line-height: 0.92;
-  }
-  .join-tagline {
-    font-family: 'Fraunces', serif;
-    font-style: italic;
-    color: #d4a04a;
-    font-size: 1.3rem;
-    margin-bottom: 2.5rem;
-    letter-spacing: 0.01em;
-    font-weight: 500;
-  }
-  .join-desc {
-    color: #c8b8a0;
-    font-size: 0.95rem;
-    line-height: 2.1;
-    margin-bottom: 3rem;
-    font-weight: 300;
-  }
-
-  /* Form */
-  .join-form {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    width: 100%;
-    max-width: 22rem;
-    margin: 0 auto;
-  }
-  .join-input {
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.15);
-    color: #f0f0f0;
-    font-size: 0.92rem;
-    padding: 1rem 1.1rem;
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 400;
-    outline: none;
-    width: 100%;
-    border-radius: 4px;
-    transition: border-color 0.2s;
-  }
-  .join-input:focus { border-color: #d4a04a; }
-  .join-input::placeholder { color: rgba(255,255,255,0.35); }
-  .join-submit {
-    font-size: 0.72rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    background: #e86850;
-    color: #ffffff;
-    padding: 1rem 1.5rem;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 600;
-    transition: background 0.2s, transform 0.2s;
-  }
-  .join-submit:hover { background: #d05840; transform: translateY(-2px); }
-  .join-msg {
-    display: none;
-    font-size: 0.82rem;
-    letter-spacing: 0.04em;
-    margin-top: 0.25rem;
-  }
-  .join-fine {
-    color: rgba(255,255,255,0.35);
-    font-size: 0.78rem;
-    margin-top: 1rem;
-    letter-spacing: 0.06em;
-  }
-  .join-quote {
-    margin-top: 4rem;
-    border-top: 1px solid rgba(255,255,255,0.1);
-    padding-top: 2.5rem;
-  }
-  .join-quote p {
-    font-family: 'Fraunces', serif;
-    font-style: italic;
-    color: #c8b8a0;
-    font-size: 1.2rem;
-    line-height: 1.8;
-  }
-  .join-quote cite {
-    display: block;
-    font-size: 0.7rem;
-    color: #d4a04a;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-top: 0.75rem;
-    font-weight: 600;
-    font-style: normal;
-  }
-
-  /* ══ WHAT ARRIVES ══════════════════════════════════════════════ */
-  .join-section { padding: 4rem 3rem 5rem; }
-  .join-inner { max-width: 72rem; margin: 0 auto; }
-
-  .arrives-divider {
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
-    margin-bottom: 3rem;
-    margin-top: 0;
-  }
-  .arrives-line { flex: 1; height: 1px; background: var(--border); }
-  .arrives-label {
-    font-size: 0.68rem;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
-    color: #6b1a2a;
-    padding: 0 1rem;
-    white-space: nowrap;
-    font-weight: 600;
-  }
-
-  .arrives-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-    margin-bottom: 4rem;
-  }
-  .arrives-card {
-    padding: 2.5rem;
-    border-radius: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    transition: transform 0.3s;
-  }
-  .arrives-card:hover { transform: translateY(-4px); }
-  .arrives-icon { font-size: 2rem; }
-  .arrives-title {
-    font-family: 'Fraunces', serif;
-    font-size: 1.3rem;
-    font-weight: 700;
-  }
-  .arrives-desc {
-    font-size: 0.9rem;
-    line-height: 1.9;
-  }
-
-  /* Poem preview */
-  .join-taste {
-    max-width: 44rem;
-    margin: 0 auto;
-    background: #ffffff;
-    border-radius: 12px;
-    border-left: 4px solid #6b1a2a;
-    padding: 3rem 3.5rem;
-    box-shadow: 0 4px 24px rgba(26,58,42,0.08);
-  }
-  .taste-label {
-    font-size: 0.68rem;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
-    color: #6b1a2a;
-    margin-bottom: 0.75rem;
-    font-weight: 600;
-  }
-  .taste-title {
-    font-family: 'Fraunces', serif;
-    font-size: 1.5rem;
-    color: var(--text);
-    margin-bottom: 0.4rem;
-    font-weight: 700;
-  }
-  .taste-date {
-    color: var(--text-faint);
-    font-size: 0.75rem;
-    margin-bottom: 1.75rem;
-    letter-spacing: 0.06em;
-    font-weight: 600;
-  }
-  .taste-poem {
-    font-family: 'Fraunces', serif;
-    font-style: italic;
-    color: var(--text-muted);
-    font-size: 1.05rem;
-    line-height: 2.2;
-    margin-bottom: 1.75rem;
-  }
-  .taste-link {
-    font-size: 0.68rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: #6b1a2a;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-weight: 600;
-    transition: opacity 0.2s;
-  }
-  .taste-link:hover { opacity: 0.7; }
-
-  /* ══ RESPONSIVE ════════════════════════════════════════════════ */
-  @media (max-width: 768px) {
-    .arrives-grid { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 480px) {
-    .join-hero { padding-left: 1.5rem; padding-right: 1.5rem; }
-    .join-section { padding-left: 1.5rem; padding-right: 1.5rem; }
-  }
+  .join-top { display: grid; gap: clamp(36px, 5vw, 72px); padding-block: clamp(40px, 5vw, 76px) var(--section); }
+  .join-row { display: grid; gap: 32px; padding-top: 28px; border-top: 1px solid var(--ink); }
+  .taste { padding-block: var(--section); }
+  .taste .verse { font-size: clamp(22px, 2.8vw, 40px); line-height: 1.28; letter-spacing: -0.01em; }
+  .taste-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px; margin-top: clamp(40px, 5vw, 72px); padding-top: 18px; border-top: 1px solid currentColor; }
+  .taste-foot button { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+  @media (min-width: 900px) { .join-row { grid-template-columns: 5fr 6fr; gap: 96px; } }
 </style>
